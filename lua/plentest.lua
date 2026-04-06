@@ -1,13 +1,14 @@
-local plentest_dir = vim.fn.fnamemodify(debug.getinfo(1).source:match('@?(.*[/\\])'), ':p:h:h:h')
+local plentest_dir = vim.fn.fnamemodify(debug.getinfo(1).source:match('@?(.*[/\\])'), ':p:h:h')
 
 local M = {}
 
-local outputter = vim.schedule_wrap(function(...)
+local outputter = function(...)
   for _, v in ipairs({ ... }) do
     io.stdout:write(tostring(v))
     io.stdout:write('\n')
   end
-end)
+  io.stdout:flush()
+end
 
 local function test_paths(paths, opts)
   opts = vim.tbl_deep_extend('force', {
